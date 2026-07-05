@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -6,6 +6,108 @@
   <meta name="description" content="Практический гайд по восстановлению чувствительности к инсулину: питание, движение, сон и 14-дневный план." />
   <title>Гайд: Восстановление чувствительности к инсулину</title>
   <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("insulin-guide-theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <style>
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1a2420;
+      --dark: #e8ede9;
+      --green: #6aad88;
+      --light-green: #2d4035;
+      --cream: #232c28;
+      --accent: #d4a055;
+      --text: #b8c5bc;
+      --white: #2a3330;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      --border: #3a4840;
+      --muted: #8a9a90;
+    }
+
+    [data-theme="dark"] body {
+      background: linear-gradient(180deg, #1a2420 0%, #1e2a24 100%);
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(26, 36, 32, 0.92);
+      border-bottom-color: var(--border);
+    }
+
+    [data-theme="dark"] .sidebar {
+      background: rgba(26, 36, 32, 0.95);
+      border-right-color: var(--border);
+    }
+
+    [data-theme="dark"] .hero {
+      background:
+        radial-gradient(circle at top right, rgba(212, 160, 85, 0.15), transparent 35%),
+        linear-gradient(135deg, #2a3330 0%, #1e2a24 100%);
+    }
+
+    [data-theme="dark"] .lead,
+    [data-theme="dark"] .welcome-modal p,
+    [data-theme="dark"] .footer,
+    [data-theme="dark"] .welcome-actions label {
+      color: var(--muted);
+    }
+
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .checklist li {
+      background: #323d38;
+      border-color: var(--border);
+    }
+
+    [data-theme="dark"] .day {
+      background: var(--white);
+    }
+
+    [data-theme="dark"] .recipe {
+      background: var(--light-green);
+    }
+
+    [data-theme="dark"] .warning {
+      background: #3d3020;
+      border-color: #6b5230;
+      color: #e8c890;
+    }
+
+    [data-theme="dark"] .icon-btn {
+      background: var(--white);
+      border-color: var(--border);
+    }
+
+    [data-theme="dark"] .welcome-overlay {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    [data-theme="dark"] .welcome-features {
+      background: var(--cream);
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: #141c18;
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .green-section {
+      background: linear-gradient(135deg, #2a5040, #1a2420);
+    }
+
+    [data-theme="dark"] .nav-list a:hover,
+    [data-theme="dark"] .nav-list a.active,
+    [data-theme="dark"] .icon-btn:hover,
+    [data-theme="dark"] .checklist li:hover,
+    [data-theme="dark"] .button-outline:hover {
+      background: var(--light-green);
+    }
+  </style>
 </head>
 <body>
 
@@ -45,6 +147,7 @@
         <div class="progress-mini-bar"><div class="progress-mini-fill"></div></div>
         <span class="progress-percent">0%</span>
       </div>
+      <button class="icon-btn" id="theme-btn" aria-label="Включить тёмную тему" title="Тёмная тема">🌙</button>
       <button class="icon-btn" id="print-btn" aria-label="Печать" title="Распечатать">🖨</button>
     </div>
   </header>
@@ -491,5 +594,36 @@
   </div>
 
   <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-btn");
+      if (!btn) return;
+
+      function currentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          btn.textContent = "☀️";
+          btn.setAttribute("aria-label", "Включить светлую тему");
+          btn.title = "Светлая тема";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          btn.textContent = "🌙";
+          btn.setAttribute("aria-label", "Включить тёмную тему");
+          btn.title = "Тёмная тема";
+        }
+        localStorage.setItem("insulin-guide-theme", theme);
+      }
+
+      applyTheme(currentTheme());
+
+      btn.addEventListener("click", function () {
+        applyTheme(currentTheme() === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
 </body>
 </html>
